@@ -4,12 +4,14 @@ from rest_framework import status
 from django.contrib.auth.models import User
 from .models import *
 from .serializer import *
+from django.contrib.auth.decorators import login_required
 
 
 
 
 
 @api_view(['GET'])
+@login_required
 def task_list(request):
     tasks = Task.objects.all()
     serializer = TaskSerializer(tasks, many=True)
@@ -19,6 +21,7 @@ def task_list(request):
 
 
 @api_view(['POST'])
+@login_required
 def create_task(request):
     title = request.data.get('title')
     caption = request.data.get('caption')
@@ -35,6 +38,7 @@ def create_task(request):
 
 
 @api_view(['POST'])
+@login_required
 def create_task_serializer(request):
     serializer = TaskSerializer(data=request.data)
     if serializer.is_valid():
@@ -46,6 +50,7 @@ def create_task_serializer(request):
 
 
 @api_view(['PUT'])
+@login_required
 def update_task(request, id):
     task = Task.objects.filter(id=id).first()
     if not task:
@@ -70,6 +75,7 @@ def update_task(request, id):
 
 
 @api_view(['PUT', 'PATCH'])
+@login_required
 def update_task_serializer(request, id):
     task = Task.objects.filter(id=id).first()
     if not task:
@@ -84,6 +90,7 @@ def update_task_serializer(request, id):
 
 
 @api_view(['DELETE'])
+@login_required
 def delete_task(request, id):
     task = Task.objects.filter(id=id).first()
     if not task:
